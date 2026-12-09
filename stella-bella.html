@@ -1052,7 +1052,7 @@ function build(n, sc) {
     p[k] = ['aria-label','placeholder','title','alt'].includes(k) ? localText(v) : v;
   }
   if (tag === 'a' && typeof p.href === 'string') {
-    const href = p.href; if (/^(tel:|sms:|https:\/\/wa.me)/i.test(href)) {p.href='#';p.onclick=e=>e.preventDefault();return h(tag,p,...kids(n,sc));}
+    const href = p.href; if (href === 'tel:+79141756909') { delete p.target; return h(tag,p,...kids(n,sc)); } if (/^(tel:|sms:|https:\/\/wa.me)/i.test(href)) {p.href='#';p.onclick=e=>e.preventDefault();return h(tag,p,...kids(n,sc));}
     if (/\.dc\.html$/.test(href)) { const r = routeOf(href); p.href = '#' + (r === 'owner' ? 'owner' : 'client'); p.onclick = (e) => { e.preventDefault(); go(r); }; }
     else if (href === '#') { if (!p.onclick) p.onclick = (e) => e.preventDefault(); }
   }
