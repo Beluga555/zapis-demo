@@ -357,7 +357,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.isLpg = props.mode === 'lpg';
-    this.state = this.isLpg ? {view:'back',picks:[],focus:null,course:false} : { view: 'front', picks: ['underarms'], focus: null, course: false };
+    this.state = this.isLpg ? {view:'front',picks:[],focus:null,course:false} : { view: 'front', picks: ['underarms'], focus: null, course: false };
     if(this.isLpg) lpgPicker=this;
     this.wire = this.wire.bind(this);
   }
@@ -1076,7 +1076,7 @@ const val = (raw, sc) => { const m = raw.match(WHOLE); return m ? look(sc, m[1])
 const routeOf = (href) => /BeautyLaser|BodyBooking/.test(href) ? 'laser' : /OwnerCrm/.test(href) ? 'owner' : 'client';
 let go = () => {};
 let lpgPicker = null, clientLpgBooking = null, clientBodyServices = null;
-function launchLpg(course = false, zones = []) { if (lpgPicker) lpgPicker.setState({view:'back',picks:zones.slice(),focus:null,course}); go('body'); }
+function launchLpg(course = false, zones = []) { if (lpgPicker) lpgPicker.setState({view:'front',picks:zones.slice(),focus:null,course}); go('body'); }
 function finishLpg(course,zones,labels) { if(clientLpgBooking) clientLpgBooking(course,zones,labels); go('client'); }
 function otherBodyServices(){ if(clientBodyServices) clientBodyServices(); go('client'); }
 
